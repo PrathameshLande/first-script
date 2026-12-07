@@ -26,9 +26,12 @@ function wireScrollspy(sectionIds) {
 }
 
 // A small custom cursor: a solid dot that tracks the pointer exactly, and
-// a ring that eases toward it and grows over anything clickable. Only on
-// a real mouse (never touch) and never under reduced motion — in both of
-// those cases this does nothing and the browser's own cursor is left alone.
+// a ring that eases toward it and grows over anything clickable. The
+// browser's own cursor stays on everywhere else — this never hides it,
+// so reading and selecting text works exactly as normal. Over a paragraph,
+// a soft line glides along underneath, in step with the pointer, as a
+// reading guide. Only on a real mouse (never touch), and skipped entirely
+// under reduced motion.
 function wireCustomCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -38,23 +41,39 @@ function wireCustomCursor() {
   dot.className = 'cx-dot is-visible';
   var ring = document.createElement('div');
   ring.className = 'cx-ring is-visible';
+  var line = document.createElement('div');
+  line.className = 'cx-line';
   document.body.appendChild(dot);
   document.body.appendChild(ring);
+  document.body.appendChild(line);
 
   // Start centered rather than at the top-left corner, then jump to the
   // real pointer position the instant we see one.
-  var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+  var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, ly = my;
   dot.style.left = mx + 'px'; dot.style.top = my + 'px';
   ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+
+  var overPara = null;
 
   function onMove(e) {
     mx = e.clientX; my = e.clientY;
     dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    var p = e.target.closest('p');
+    if (p) {
+      overPara = p;
+      var r = p.getBoundingClientRect();
+      line.style.left = r.left + 'px';
+      line.style.width = r.width + 'px';
+      line.classList.add('is-visible');
+    } else {
+      overPara = null;
+      line.classList.remove('is-visible');
+    }
   }
   document.addEventListener('mousemove', onMove);
   window.addEventListener('mousemove', onMove);
   document.addEventListener('mouseleave', function () {
-    dot.classList.remove('is-visible'); ring.classList.remove('is-visible');
+    dot.classList.remove('is-visible'); ring.classList.remove('is-visible'); line.classList.remove('is-visible');
   });
   document.addEventListener('mouseenter', function () {
     dot.classList.add('is-visible'); ring.classList.add('is-visible');
@@ -64,6 +83,12 @@ function wireCustomCursor() {
     rx += (mx - rx) * 0.2;
     ry += (my - ry) * 0.2;
     ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    if (overPara) {
+      ly += (my - ly) * 0.3;
+      line.style.top = ly + 'px';
+    } else {
+      ly = my;
+    }
     requestAnimationFrame(tick);
   })();
 
