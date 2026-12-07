@@ -60,19 +60,35 @@ img{max-width:100%;display:block;}
 .btn-outline-invert{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);}
 .btn-outline-invert:hover{border-color:#fff;text-decoration:none;}
 
-/* Masthead — the "First Script" wordmark used atop each page's hero */
+/* Custom cursor — a small teal dot with a lagging ring, desktop-with-mouse
+   only (never on touch), and skipped entirely under reduced motion. Added
+   by assets/main.js, which also decides whether to turn it on at all. */
+body.has-cursor-fx,body.has-cursor-fx a,body.has-cursor-fx button,body.has-cursor-fx .case-block:not(.case-block-soon),body.has-cursor-fx .acc-row,body.has-cursor-fx .tab-btn,body.has-cursor-fx .toggle-btn,body.has-cursor-fx .row-btn,body.has-cursor-fx .row-btn-flat{cursor:none;}
+.cx-dot{position:fixed;top:0;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--teal);pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s ease;}
+.cx-ring{position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--teal);pointer-events:none;z-index:9998;opacity:0;transition:opacity .2s ease,width .18s ease,height .18s ease,margin .18s ease,border-color .18s ease;}
+.cx-dot.is-visible,.cx-ring.is-visible{opacity:1;}
+.cx-ring.is-active{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:var(--navy);opacity:.45;}
+
+/* Masthead — the "First Script" wordmark used atop each page's hero.
+   Base size carries the brand mark on inner pages (case, limitations),
+   where the page's own H1 is still the dominant heading. The -lg modifier
+   is for the home page, where "First Script" IS the page title. */
 .masthead{
   font-family:'Source Serif 4';
-  font-weight:600;
-  font-size:15px;
-  letter-spacing:.01em;
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:.005em;
   display:inline-flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
+  margin:0;
 }
-.masthead::after{content:'';width:22px;height:2px;background:var(--teal);display:inline-block;animation:mastheadLine .5s cubic-bezier(.16,.84,.44,1) .15s backwards;}
+.masthead::after{content:'';width:24px;height:2px;background:var(--teal);display:inline-block;animation:mastheadLine .5s cubic-bezier(.16,.84,.44,1) .15s backwards;}
 .masthead.on-dark{color:#fff;}
 .masthead.on-light{color:var(--navy);}
+.masthead-lg{font-size:58px;letter-spacing:-0.015em;gap:18px;}
+.masthead-lg::after{width:46px;height:3px;}
+@media (max-width:640px){.masthead-lg{font-size:40px;gap:14px;}.masthead-lg::after{width:32px;}}
 @keyframes mastheadLine{from{width:0;}}
 
 /* Scroll cue */
@@ -102,7 +118,8 @@ img{max-width:100%;display:block;}
 .accordion-panel > div{overflow:hidden;}
 .accordion-panel-inner{font-size:14px;line-height:1.6;color:var(--ink);padding-top:14px;border-top:1px solid var(--line);max-width:600px;text-align:left;}
 
-/* Case thumbnail — data visual instead of a stock photo */
+/* Case thumbnail — an original illustration (never a stock photo),
+   in the same navy/teal identity as the rest of the site. */
 .case-grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:36px 28px;}
 @media (max-width: 640px){.case-grid{grid-template-columns:1fr;}}
 .case-block{display:block;background:#fff;color:inherit;text-decoration:none;}
@@ -110,15 +127,17 @@ img{max-width:100%;display:block;}
 .case-block:hover .case-title{color:var(--navy);}
 .case-block:hover .case-chevron{transform:translateX(3px);}
 .case-block:hover .case-thumb{background:var(--navy-deep);}
-.case-thumb{position:relative;width:100%;padding:22px 20px;background:var(--navy);transition:background .2s ease;}
-.case-thumb-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.65);}
-.case-thumb-ladder{margin-top:14px;display:flex;flex-direction:column;gap:7px;}
-.case-thumb-row{display:flex;align-items:center;gap:10px;}
-.case-thumb-row-label{width:92px;flex:none;font-size:11px;color:rgba(255,255,255,.6);}
-.case-thumb-bar-track{flex:1 1 auto;height:7px;background:rgba(255,255,255,.14);}
-.case-thumb-bar{height:100%;background:#5FD4B0;}
+.case-thumb{position:relative;width:100%;aspect-ratio:16/10;background:var(--navy);overflow:hidden;transition:background .2s ease;}
+.case-art{position:absolute;inset:0;width:100%;height:100%;}
+.case-thumb-label{position:absolute;left:20px;bottom:16px;font-size:12px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.01em;}
 .case-title{font-size:20px;line-height:1.3;transition:color .2s ease;}
 .case-chevron{display:inline-block;vertical-align:-2px;margin-left:2px;color:var(--ink-soft);transition:transform .2s ease;}
+
+/* "Coming soon" card — same shape, visibly not-yet, not a link */
+.case-block-soon{cursor:default;}
+.case-thumb-soon{background:var(--tint);border:1.5px dashed var(--line);}
+.case-thumb-soon .case-thumb-label{color:var(--ink-soft);}
+.case-title-soon{color:var(--ink-soft);}
 
 /* Case page */
 .section{padding:56px 0;border-top:1px solid var(--line);}
@@ -144,4 +163,6 @@ img{max-width:100%;display:block;}
     transition:none !important;animation:none !important;opacity:1 !important;transform:none !important;
   }
   .accordion-panel.is-open{grid-template-rows:1fr;}
+  .cx-dot,.cx-ring{display:none !important;}
+  body.has-cursor-fx,body.has-cursor-fx a,body.has-cursor-fx button{cursor:auto;}
 }
