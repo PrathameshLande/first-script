@@ -2,25 +2,6 @@
    Small, plain helpers. No framework: each page wires these up itself
    in its own inline script, so the whole site stays easy to read end to end. */
 
-// Fade a set of elements in once, the first time they scroll into view.
-// Used for exactly one thing on the whole site: the pull-quote block.
-function wireRevealOnce(selector) {
-  var els = document.querySelectorAll(selector);
-  if (!('IntersectionObserver' in window) || !els.length) {
-    els.forEach(function (el) { el.classList.add('is-visible'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(function (el) { io.observe(el); });
-}
-
 // Highlights the matching nav link as each named section scrolls through
 // the middle of the viewport.
 function wireScrollspy(sectionIds) {
@@ -54,21 +35,29 @@ function wireCustomCursor() {
 
   document.body.classList.add('has-cursor-fx');
   var dot = document.createElement('div');
-  dot.className = 'cx-dot';
+  dot.className = 'cx-dot is-visible';
   var ring = document.createElement('div');
-  ring.className = 'cx-ring';
+  ring.className = 'cx-ring is-visible';
   document.body.appendChild(dot);
   document.body.appendChild(ring);
 
-  var mx = 0, my = 0, rx = 0, ry = 0, started = false;
+  // Start centered rather than at the top-left corner, then jump to the
+  // real pointer position the instant we see one.
+  var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
 
-  window.addEventListener('mousemove', function (e) {
+  function onMove(e) {
     mx = e.clientX; my = e.clientY;
     dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-    if (!started) { started = true; rx = mx; ry = my; dot.classList.add('is-visible'); ring.classList.add('is-visible'); }
-  });
+  }
+  document.addEventListener('mousemove', onMove);
+  window.addEventListener('mousemove', onMove);
   document.addEventListener('mouseleave', function () {
     dot.classList.remove('is-visible'); ring.classList.remove('is-visible');
+  });
+  document.addEventListener('mouseenter', function () {
+    dot.classList.add('is-visible'); ring.classList.add('is-visible');
   });
 
   (function tick() {

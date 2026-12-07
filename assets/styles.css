@@ -86,18 +86,14 @@ body.has-cursor-fx,body.has-cursor-fx a,body.has-cursor-fx button,body.has-curso
 .masthead::after{content:'';width:24px;height:2px;background:var(--teal);display:inline-block;animation:mastheadLine .5s cubic-bezier(.16,.84,.44,1) .15s backwards;}
 .masthead.on-dark{color:#fff;}
 .masthead.on-light{color:var(--navy);}
-.masthead-lg{font-size:58px;letter-spacing:-0.015em;gap:18px;}
-.masthead-lg::after{width:46px;height:3px;}
-@media (max-width:640px){.masthead-lg{font-size:40px;gap:14px;}.masthead-lg::after{width:32px;}}
+.masthead-lg{font-size:78px;letter-spacing:-0.02em;gap:20px;}
+.masthead-lg::after{width:56px;height:4px;}
+@media (max-width:640px){.masthead-lg{font-size:48px;gap:14px;}.masthead-lg::after{width:34px;}}
 @keyframes mastheadLine{from{width:0;}}
 
 /* Scroll cue */
 .scroll-cue{display:inline-flex;margin-top:44px;color:rgba(255,255,255,.7);text-decoration:none;animation:scrollPulse 2.4s ease-in-out infinite;}
 @keyframes scrollPulse{0%,100%{opacity:.25;transform:translateY(0);}50%{opacity:.7;transform:translateY(4px);}}
-
-/* The one scroll-triggered reveal on the site: the pull-quote block */
-.reveal-once{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1);}
-.reveal-once.is-visible{opacity:1;transform:translateY(0);}
 
 /* Accordion rows (method steps, analytical lenses, epidemiology stats) */
 .row-btn{all:unset;cursor:pointer;display:flex;gap:24px;align-items:flex-start;width:100%;padding:22px 0;box-sizing:border-box;font-family:inherit;color:inherit;transition:background .15s ease;}
@@ -159,7 +155,7 @@ body.has-cursor-fx,body.has-cursor-fx a,body.has-cursor-fx button,body.has-curso
 .item-text strong{color:var(--ink);font-weight:600;}
 
 @media (prefers-reduced-motion: reduce){
-  .reveal-once,.scroll-cue,.ladder-bar,.year-bar,.accordion-panel,.masthead::after{
+  .scroll-cue,.ladder-bar,.year-bar,.accordion-panel,.masthead::after{
     transition:none !important;animation:none !important;opacity:1 !important;transform:none !important;
   }
   .accordion-panel.is-open{grid-template-rows:1fr;}
