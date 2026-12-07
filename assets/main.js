@@ -36,28 +36,18 @@ function wireCustomCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  document.body.classList.add('has-cursor-fx');
-  var dot = document.createElement('div');
-  dot.className = 'cx-dot is-visible';
-  var ring = document.createElement('div');
-  ring.className = 'cx-ring is-visible';
+  // Cursor itself stays the browser default everywhere. The only added
+  // effect is a thin reading-guide line that glides under whatever
+  // paragraph the mouse is over.
   var line = document.createElement('div');
   line.className = 'cx-line';
-  document.body.appendChild(dot);
-  document.body.appendChild(ring);
   document.body.appendChild(line);
 
-  // Start centered rather than at the top-left corner, then jump to the
-  // real pointer position the instant we see one.
-  var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, ly = my;
-  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-
+  var mx = window.innerWidth / 2, my = window.innerHeight / 2, ly = my;
   var overPara = null;
 
   function onMove(e) {
     mx = e.clientX; my = e.clientY;
-    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
     var p = e.target.closest('p');
     if (p) {
       overPara = p;
@@ -71,18 +61,11 @@ function wireCustomCursor() {
     }
   }
   document.addEventListener('mousemove', onMove);
-  window.addEventListener('mousemove', onMove);
   document.addEventListener('mouseleave', function () {
-    dot.classList.remove('is-visible'); ring.classList.remove('is-visible'); line.classList.remove('is-visible');
-  });
-  document.addEventListener('mouseenter', function () {
-    dot.classList.add('is-visible'); ring.classList.add('is-visible');
+    line.classList.remove('is-visible');
   });
 
   (function tick() {
-    rx += (mx - rx) * 0.2;
-    ry += (my - ry) * 0.2;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
     if (overPara) {
       ly += (my - ly) * 0.3;
       line.style.top = ly + 'px';
@@ -91,14 +74,6 @@ function wireCustomCursor() {
     }
     requestAnimationFrame(tick);
   })();
-
-  var targets = 'a, button, .case-block:not(.case-block-soon), .acc-row, .tab-btn, .toggle-btn, .row-btn, .row-btn-flat';
-  document.addEventListener('mouseover', function (e) {
-    if (e.target.closest(targets)) ring.classList.add('is-active');
-  });
-  document.addEventListener('mouseout', function (e) {
-    if (e.target.closest(targets)) ring.classList.remove('is-active');
-  });
 }
 
 // A single-open accordion group: clicking a row toggles its panel and

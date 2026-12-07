@@ -60,15 +60,6 @@ img{max-width:100%;display:block;}
 .btn-outline-invert{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);}
 .btn-outline-invert:hover{border-color:#fff;text-decoration:none;}
 
-/* Custom cursor — a small teal dot with a lagging ring, desktop-with-mouse
-   only (never on touch), and skipped entirely under reduced motion. Added
-   by assets/main.js, which also decides whether to turn it on at all. */
-body.has-cursor-fx a,body.has-cursor-fx button,body.has-cursor-fx .case-block:not(.case-block-soon),body.has-cursor-fx .acc-row,body.has-cursor-fx .tab-btn,body.has-cursor-fx .toggle-btn,body.has-cursor-fx .row-btn,body.has-cursor-fx .row-btn-flat{cursor:none;}
-.cx-dot{position:fixed;top:0;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--teal);pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s ease;}
-.cx-ring{position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--teal);pointer-events:none;z-index:9998;opacity:0;transition:opacity .2s ease,width .18s ease,height .18s ease,margin .18s ease,border-color .18s ease;}
-.cx-dot.is-visible,.cx-ring.is-visible{opacity:1;}
-.cx-ring.is-active{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:var(--navy);opacity:.45;}
-
 /* The reading guide: a soft line that glides along under the paragraph
    your pointer is over, in step with it, rather than replacing it. */
 .cx-line{position:fixed;top:0;left:0;height:2px;pointer-events:none;z-index:9997;opacity:0;transition:opacity .25s ease;background:linear-gradient(90deg, transparent, var(--teal) 12%, var(--teal) 88%, transparent);}
@@ -167,6 +158,5 @@ body.has-cursor-fx a,body.has-cursor-fx button,body.has-cursor-fx .case-block:no
     transition:none !important;animation:none !important;opacity:1 !important;transform:none !important;
   }
   .accordion-panel.is-open{grid-template-rows:1fr;}
-  .cx-dot,.cx-ring,.cx-line{display:none !important;}
-  body.has-cursor-fx a,body.has-cursor-fx button{cursor:auto;}
+  .cx-line{display:none !important;}
 }
