@@ -60,6 +60,14 @@ img{max-width:100%;display:block;}
 .btn-outline-invert{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);}
 .btn-outline-invert:hover{border-color:#fff;text-decoration:none;}
 
+/* Custom cursor — a fixed black arrow (never swaps shape over links,
+   buttons, or text), with the native cursor hidden everywhere so this
+   is the only one shown. */
+body.has-cursor-fx{cursor:none;}
+body.has-cursor-fx a,body.has-cursor-fx button{cursor:none;}
+.cx-arrow{position:fixed;top:0;left:0;width:26px;height:26px;margin:-3px 0 0 -3px;pointer-events:none;z-index:9999;opacity:0;transition:opacity .15s ease;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));}
+.cx-arrow.is-visible{opacity:1;}
+
 /* The reading guide: a soft line that glides along under the paragraph
    your pointer is over, in step with it, rather than replacing it. */
 .cx-line{position:fixed;top:0;left:0;height:2px;pointer-events:none;z-index:9997;opacity:0;transition:opacity .25s ease;background:linear-gradient(90deg, transparent, var(--teal) 12%, var(--teal) 88%, transparent);}
@@ -159,5 +167,6 @@ img{max-width:100%;display:block;}
     transition:none !important;animation:none !important;opacity:1 !important;transform:none !important;
   }
   .accordion-panel.is-open{grid-template-rows:1fr;}
-  .cx-line{display:none !important;}
+  .cx-line,.cx-arrow{display:none !important;}
+  body.has-cursor-fx,body.has-cursor-fx a,body.has-cursor-fx button{cursor:auto;}
 }
