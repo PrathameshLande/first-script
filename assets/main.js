@@ -25,25 +25,13 @@ function wireScrollspy(sectionIds) {
   });
 }
 
-// A custom cursor: one fixed black arrow glyph that tracks the pointer
-// 1:1 (no lag, no shape or size changes over links/buttons/text — it
-// never swaps to a hand or an I-beam). The native cursor is hidden
-// everywhere so this arrow is the only one shown. Over a paragraph, a
-// soft line glides along underneath it, in step with the pointer, as a
-// reading guide. Only on a real mouse (never touch), and skipped
-// entirely under reduced motion (native cursor shows instead).
+// Cursor stays the browser's normal default everywhere (no override, no
+// shape changes). The only added effect is a thin reading-guide line
+// that glides under whatever paragraph the mouse is over. Only on a
+// real mouse (never touch), and skipped entirely under reduced motion.
 function wireCustomCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  document.body.classList.add('has-cursor-fx');
-
-  var arrow = document.createElement('div');
-  arrow.className = 'cx-arrow';
-  arrow.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">' +
-    '<path d="M3 2.5 L3 20.5 L7.8 16.2 L11.2 23.5 L14.4 22 L11 14.8 L18.5 14.8 Z" ' +
-    'fill="#0B0B0B" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-  document.body.appendChild(arrow);
 
   var line = document.createElement('div');
   line.className = 'cx-line';
@@ -54,9 +42,6 @@ function wireCustomCursor() {
 
   function onMove(e) {
     mx = e.clientX; my = e.clientY;
-    arrow.style.left = mx + 'px';
-    arrow.style.top = my + 'px';
-    arrow.classList.add('is-visible');
     var p = e.target.closest('p');
     if (p) {
       overPara = p;
@@ -71,7 +56,6 @@ function wireCustomCursor() {
   }
   document.addEventListener('mousemove', onMove);
   document.addEventListener('mouseleave', function () {
-    arrow.classList.remove('is-visible');
     line.classList.remove('is-visible');
   });
 
