@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=6">
+<link rel="stylesheet" href="assets/styles.css?v=7">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
     <div style="display:flex; gap:40px; align-items:baseline; margin-top:28px; padding-top:24px; border-top:1px solid rgba(255,255,255,.2); flex-wrap:wrap;">
       <div>
         <div style="font-family:'Source Serif 4'; font-size:32px; font-weight:600; color:#fff;">$47,400</div>
-        <div style="font-size:12px; color:rgba(255,255,255,.65); margin-top:4px;">Annual list price (WAC, the sticker price before rebates)</div>
+        <div style="font-size:12px; color:rgba(255,255,255,.65); margin-top:4px;">Annual list price (<span class="term" style="border-bottom-color:rgba(255,255,255,.45); cursor:help;" data-def="Wholesale acquisition cost: the list price before any rebates or discounts.">WAC</span>)</div>
       </div>
       <div style="border-left:1px solid rgba(255,255,255,.2); padding-left:40px;">
         <div style="font-family:'Source Serif 4'; font-size:20px; font-weight:600; color:#fff;">March 2024</div>
@@ -83,7 +83,7 @@
     <div style="font-size:12px; color:var(--ink-soft); margin-top:10px;">Exhibit 1. FDA public statements and published type 2 diabetes cohort studies.</div>
 
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:24px;">
-      MASH is largely silent until it's advanced: it's usually found incidentally, through abnormal liver enzymes or imaging ordered for something else, not because a patient noticed anything wrong. It also has no dedicated billing code of its own yet (the standard diagnosis codes insurance claims run on, called ICD-10, still only have an older, broader code for this disease), a real limitation worth naming up front rather than discovering later: it means population counts pulled from insurance data are an approximation, not an exact count.
+      MASH is largely silent until it's advanced: it's usually found incidentally, through abnormal liver enzymes or imaging ordered for something else, not because a patient noticed anything wrong. It also has no dedicated <span class="term" data-def="The standard billing codes insurance claims run on. MASH doesn't have its own code yet, so it has to borrow an older, broader one.">ICD-10</span> code yet, so claims-based population estimates have to rely on the older, broader NASH codes (K75.8 / K75.81), a real limitation worth naming up front rather than discovering later.
     </p>
   </div>
 </div>
@@ -108,25 +108,25 @@
 
     <div style="display:flex; margin-top:28px; border:1px solid var(--line); flex-wrap:wrap;">
       <div style="flex:1 1 180px; padding:22px 20px; border-left:1px solid var(--line);">
-        <div style="font-family:'Source Serif 4'; font-size:28px; font-weight:600; color:var(--navy);">F2-F3</div>
-        <div style="font-size:13px; color:var(--ink-soft); margin-top:6px;">The approved stage range on a standard fibrosis-scarring scale: moderate-to-advanced, but not yet full cirrhosis</div>
+        <div style="font-family:'Source Serif 4'; font-size:28px; font-weight:600; color:var(--navy);"><span class="term" data-def="A standard fibrosis-severity scale. F2-F3 means moderate-to-advanced scarring, short of full cirrhosis.">F2-F3</span></div>
+        <div style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Approved population: moderate-to-advanced fibrosis, noncirrhotic</div>
       </div>
       <div style="flex:1 1 180px; padding:22px 20px; border-left:1px solid var(--line);">
         <div style="font-family:'Source Serif 4'; font-size:28px; font-weight:600; color:var(--navy);">12-month</div>
-        <div style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Accelerated-approval basis: a liver-biopsy result used as an early stand-in for long-term benefit, from the drug's pivotal trial (MAESTRO-NASH)</div>
+        <div style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Accelerated-approval basis: liver-biopsy surrogate endpoint (<span class="term" data-def="Rezdiffra's pivotal clinical trial, the one this approval is based on.">MAESTRO-NASH</span>)</div>
       </div>
       <div style="flex:1 1 180px; padding:22px 20px; border-left:1px solid var(--line);">
         <div style="font-family:'Source Serif 4'; font-size:28px; font-weight:600; color:var(--navy);">$39.6-50.1K</div>
-        <div style="font-size:13px; color:var(--ink-soft); margin-top:6px;">ICER's benchmark, per year, for what the drug's benefit is worth</div>
+        <div style="font-size:13px; color:var(--ink-soft); margin-top:6px;"><span class="term" data-def="Institute for Clinical and Economic Review: an independent nonprofit that estimates what a drug's benefit is worth in dollar terms.">ICER</span>'s independent cost-effectiveness benchmark, per year</div>
       </div>
     </div>
-    <div style="font-size:12px; color:var(--ink-soft); margin-top:10px;">Exhibit 2. FDA approval record and a published health-benefit price benchmark report from ICER (the Institute for Clinical and Economic Review, a nonprofit that estimates what a drug's benefit is worth in dollar terms).</div>
+    <div style="font-size:12px; color:var(--ink-soft); margin-top:10px;">Exhibit 2. FDA approval record and ICER's published health-benefit price benchmark report.</div>
 
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:24px;">
-      Confirmatory trial data is still being generated, out to 54 months, so this approval is conditional, not final. The FDA did not require a liver biopsy for real-world prescribing; a noninvasive ultrasound-based scan called FibroScan is sufficient, which lowers the practical access barrier considerably. On the payer side, clinical societies already had guidance for diagnosing and managing MASH, but no guideline existed for an FDA-approved drug therapy, since none had ever been approved before, so payers had to build prior-authorization (insurer pre-approval) criteria from scratch. Early coverage policies generally leaned on thresholds similar to the trial's own enrollment criteria, the same two numbers a FibroScan reports: a fat-content reading of 280 dB/m or higher and a stiffness reading of 8.5 kPa or higher (higher on both means more scarring), though the exact bar varies payer by payer.
+      Confirmatory trial data is still being generated, out to 54 months, so this approval is conditional, not final. The FDA did not require a liver biopsy for real-world prescribing; noninvasive tests like <span class="term" data-def="A noninvasive ultrasound-based scan that estimates liver fat and stiffness without a biopsy.">FibroScan</span> are sufficient, which lowers the practical access barrier considerably. On the payer side, clinical societies already had guidance for diagnosing and managing MASH, but no guideline existed for an FDA-approved drug therapy, since none had ever been approved before, so payers had to build prior-authorization criteria from scratch. Early coverage policies generally leaned on noninvasive thresholds similar to the trial's own enrollment criteria, typically a controlled attenuation parameter of 280 dB/m or higher and a liver stiffness measurement of 8.5 kPa or higher, though the exact bar varies payer by payer.
     </p>
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:16px;">
-      What that means for pricing: there's no competitor to undercut, and payers have maximum discretion since they're writing coverage rules from a blank page. The ICER figure itself is a modeled estimate of value, not a guarantee of payer acceptance or actual reimbursement; it marks the range a defensible price could sit in, not the price payers will necessarily pay without a fight. The real negotiation was always going to be over diagnostic thresholds, not the list price itself.
+      What that means for pricing: there's no competitor to undercut, and payers have maximum discretion since they're writing coverage rules from a blank page. The ICER figure itself is a modeled value-based benchmark, not a guarantee of payer acceptance or actual reimbursement; it marks the range a defensible price could sit in, not the price payers will necessarily pay without a fight. The real negotiation was always going to be over diagnostic thresholds, not the list price itself.
     </p>
   </div>
 </div>
@@ -136,7 +136,7 @@
     <div class="exh-label">04. Population &amp; prescriber mapping</div>
     <h2 style="font-size:24px; margin-top:12px;">Two bottlenecks, stacked on top of each other.</h2>
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:16px;">
-      This section is built deliberately from general workforce and diagnosis-pathway data only, not from Rezdiffra-specific prescribing. That data can't exist before launch, since the drug hadn't been sold yet, and using Madrigal's own announced targeting plan here would mean reading the company's actual decision into what's supposed to be an independent forecast. The real data pull, Medicare's own record of which doctors actually prescribed Rezdiffra (its Part D claims database), belongs to Section 06, where it checks the call rather than informs it.
+      This section is built deliberately from general workforce and diagnosis-pathway data only, not from Rezdiffra-specific prescribing. That data can't exist before launch, since the drug hadn't been sold yet, and using Madrigal's own announced targeting plan here would mean reading the company's actual decision into what's supposed to be an independent forecast. The real <span class="term" data-def="Medicare's prescription-drug claims database: the government's own record of which doctors prescribed which drugs.">CMS Part D</span> pull for Rezdiffra belongs to Section 06, where it checks the call rather than informs it.
     </p>
 
     <div style="display:flex; margin-top:28px; border:1px solid var(--line); flex-wrap:wrap;" id="hcp-group">
@@ -150,7 +150,7 @@
       </button>
     </div>
     <div class="accordion-panel" id="hcp-panel-wrap"><div><div id="hcp-panel" class="accordion-panel-inner" style="margin-top:0; padding:16px 20px; background:var(--tint); border-top:none;"></div></div></div>
-    <div style="font-size:12px; color:var(--ink-soft); margin-top:10px;">Exhibit 3. 2018 liver-specialist workforce study from AASLD (the American Association for the Study of Liver Diseases, the field's main professional society); gastroenterology workforce reporting.</div>
+    <div style="font-size:12px; color:var(--ink-soft); margin-top:10px;">Exhibit 3. 2018 <span class="term" data-def="American Association for the Study of Liver Diseases: the field's main professional society.">AASLD</span> hepatology workforce study; gastroenterology workforce reporting.</div>
 
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:24px;">
       That's the scarce back end. The broken front end is upstream of it: MASH is silent, so most at-risk patients are managed in primary care or endocrinology, not hepatology, and low recognition there is the single biggest driver of missed follow-up testing. Patients are often not referred to a liver specialist until cirrhosis has already developed. A launch plan that only reaches hepatologists is optimizing the end of a pipeline that's clogged at the start.
@@ -181,7 +181,7 @@
         <div style="font-family:'Source Serif 4'; font-weight:600; font-size:20px; color:var(--navy); flex:0 0 28px; line-height:1.4;">3</div>
         <div style="flex:1 1 auto; min-width:0;">
           <div style="font-weight:600; font-size:16px;">Run a parallel, non-promotional screening push aimed at type 2 diabetics</div>
-          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); margin-top:6px;">Type 2 diabetics are the highest-yield at-risk group, and they already have a recurring endocrinology or primary-care visit where labs are already being drawn. The ask is simple: calculate FIB-4, a liver-scarring risk score built entirely from routine blood work (age, two liver enzymes, and platelet count) that most patients already have on file, during that existing visit, with a clear next step when it comes back elevated, rather than waiting for a new screening habit to form from nothing. The path from there needs to stay short and explicit: risk flagged at the existing visit, FIB-4 calculated, a confirmatory FibroScan when FIB-4 is elevated, then referral to a liver specialist and treatment initiation. Every handoff in that chain is a place a patient can fall out, so the fewer and clearer the steps, the better.</p>
+          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); margin-top:6px;">Type 2 diabetics are the highest-yield at-risk group, and they already have a recurring endocrinology or primary-care visit where labs are already being drawn. The ask is simple: embed <span class="term" data-def="A liver-scarring risk score calculated from routine blood work (age, two liver enzymes, and platelet count) most patients already have on file.">FIB-4</span> calculation into that existing workflow, with a clear next step when it comes back elevated, rather than waiting for a new screening habit to form from nothing. The path from there needs to stay short and explicit: risk identification at the existing visit, FIB-4, a confirmatory FibroScan when FIB-4 is elevated, then referral to a liver specialist and treatment initiation. Every handoff in that chain is a place a patient can fall out, so the fewer and clearer the steps, the better.</p>
         </div>
       </div>
       <div style="display:flex; gap:18px; align-items:flex-start;">
@@ -216,7 +216,7 @@
       The real story is what happened once that top prescriber tier was largely covered. By the first quarter of 2025, with 70% of the targeted 6,000 specialists already prescribing, Rezdiffra had reached only about 5% of its 315,000-patient eligible population, a figure Madrigal defined as its F2-F3 commercial target, a subset of the FDA's broader 14.9 million-adult MASH estimate, not the whole disease population. The specialists were never the constraint. Getting patients diagnosed and referred to them was.
     </p>
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:16px;">
-      One wrinkle: Novo Nordisk's Wegovy (semaglutide) won its own MASH approval in August 2025, seventeen months after Rezdiffra, based on a Phase 3 trial showing a 63% steatohepatitis resolution rate. It works through a different mechanism (systemic weight loss rather than a direct liver target) and belongs to the GLP-1 drug class, the same family as Ozempic, originally built for diabetes and weight loss. Roughly 25% of actual Rezdiffra patients were already taking a GLP-1 drug, some of that overlap likely building earlier than August 2025 through off-label obesity prescribing (meaning doctors were already using it for MASH-adjacent patients under its older weight-loss approval, before it had its own MASH approval to point to). Despite that, Rezdiffra's growth didn't visibly slow through the rest of 2025.
+      One wrinkle: Novo Nordisk's Wegovy (semaglutide) won its own MASH approval in August 2025, seventeen months after Rezdiffra, based on a Phase 3 trial showing a 63% steatohepatitis resolution rate. It works through a different mechanism (systemic weight loss rather than a direct liver target), and roughly 25% of actual Rezdiffra patients were already on a <span class="term" data-def="A class of drugs, including Ozempic and Wegovy, originally developed for diabetes and weight loss.">GLP-1</span> drug, some of that overlap likely building earlier than August 2025 through off-label obesity prescribing. Despite that, Rezdiffra's growth didn't visibly slow through the rest of 2025.
     </p>
 
     <div style="margin-top:28px; display:flex; flex-direction:column; gap:4px;">
@@ -236,10 +236,10 @@
       Everything in Section 06 is directly confirmed: Madrigal's price, prescriber-penetration figures, patient counts, and revenue are the company's own disclosed numbers, and the ICER benchmark and Wegovy's approval are independently reported facts. None of that is estimated. One wrinkle worth flagging: an early company comment, in September 2024, referenced a broader universe of roughly 14,000 specialists managing the full 315,000-patient population. That figure never recurred as a tracked metric in later earnings calls, so this case follows Madrigal's consistently disclosed target of about 6,000 prescribers instead. A penetration rate against the larger 14,000 figure was never disclosed, so none is estimated here.
     </p>
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:16px;">
-      The targeting logic in recommendations #2 and #3 is a reasoned assumption, stated plainly rather than left implicit. It rests on general hepatology and gastroenterology workforce data, published type 2 diabetes cohort studies, and documented primary-care screening barriers, not on Rezdiffra-specific Medicare prescribing data, which can't exist before a drug launches. The type 2 diabetes-first targeting call specifically assumes that this population's existing visit cadence translates into a real, usable touchpoint for screening; the cohort studies confirm the prevalence case for why this group matters, but not whether Madrigal's actual commercial team used this exact lever.
+      The targeting logic in recommendations #2 and #3 is a reasoned assumption, stated plainly rather than left implicit. It rests on general hepatology and gastroenterology workforce data, published type 2 diabetes cohort studies, and documented primary-care screening barriers, not on Rezdiffra-specific CMS claims, which can't exist before a drug launches. The type 2 diabetes-first targeting call specifically assumes that this population's existing visit cadence translates into a real, usable touchpoint for screening; the cohort studies confirm the prevalence case for why this group matters, but not whether Madrigal's actual commercial team used this exact lever.
     </p>
     <p style="font-size:16px; line-height:1.7; color:var(--ink-soft); margin-top:16px;">
-      The one piece this case doesn't yet have, and the natural next step: an actual pull of Rezdiffra's own 2024-2025 Medicare Part D prescriber data, the same way Case 01 pulled Qinlock and Ayvakit provider-level detail, to check whether real prescribing concentrated at the specific academic and high-volume centers recommendation #2 implies, or spread wider than that.
+      The one piece this case doesn't yet have, and the natural next step: an actual CMS Part D pull for Rezdiffra's own 2024-2025 prescriber data, the same way Case 01 pulled Qinlock and Ayvakit provider-level detail, to check whether real prescribing concentrated at the specific academic and high-volume centers recommendation #2 implies, or spread wider than that.
     </p>
     <div style="margin-top:36px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding-top:24px; border-top:1px solid var(--line);">
       <a href="index.html#cases" style="font-weight:600;">&larr; Back to all case files</a>
@@ -248,9 +248,10 @@
   </div>
 </div>
 
-<script src="assets/main.js?v=6"></script>
+<script src="assets/main.js?v=7"></script>
 <script>
   wireCustomCursor();
+  wireGlossaryTerms();
 </script>
 <script>
 (function () {
@@ -258,7 +259,7 @@
   var stagesData = [
     "The FDA's own estimate of how common MASH already is among U.S. adults. Most of it sits undiagnosed, since the disease produces no symptoms until it's advanced.",
     "Nearly all of this is type 2 diabetes, the subgroup where MASH concentrates most heavily and the one with an existing, recurring clinical touchpoint to work with.",
-    "A U.S. cohort study of patients with type 2 diabetes found that 69.6% had at least some fatty liver disease (the broader umbrella MASH sits inside), 13.6% had at-risk MASH specifically, and 6.8% already had cirrhosis, with roughly 14% of all type 2 diabetics falling into the fibrosis range this drug targets."
+    "A U.S. cohort study of patients with type 2 diabetes found MASLD (the broader fatty-liver-disease umbrella MASH sits inside), at-risk MASH, and cirrhosis prevalence of 69.6%, 13.6%, and 6.8% respectively, with roughly 14% of all type 2 diabetics falling into the fibrosis range this drug targets."
   ];
   var stageBtns = document.querySelectorAll('.stage-btn');
   var stagePanelWrap = document.getElementById('stage-panel-wrap');
