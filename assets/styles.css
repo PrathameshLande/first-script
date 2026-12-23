@@ -161,3 +161,17 @@ img{max-width:100%;display:block;}
   .accordion-panel.is-open{grid-template-rows:1fr;}
   .cx-line{display:none !important;}
 }
+
+/* Click-to-define terms: a dotted-underline word that reveals a short
+   plain-language definition on click, instead of spelling it out inline. */
+.term{border-bottom:1px dotted var(--ink-soft);cursor:help;position:relative;}
+.term-tip{position:absolute;left:0;bottom:calc(100% + 9px);width:260px;max-width:70vw;
+  background:var(--navy);color:#fff;font-size:13px;line-height:1.55;font-weight:400;
+  padding:11px 13px;border-radius:2px;box-shadow:0 8px 24px rgba(11,46,77,.22);
+  z-index:30;opacity:0;visibility:hidden;transform:translateY(4px);
+  transition:opacity .12s ease,transform .12s ease;}
+.term-tip::after{content:"";position:absolute;top:100%;left:14px;border:6px solid transparent;border-top-color:var(--navy);}
+.term-tip.is-open{opacity:1;visibility:visible;transform:translateY(0);}
+@media (max-width:480px){.term-tip{left:50%;transform:translateX(-50%) translateY(4px);}
+  .term-tip.is-open{transform:translateX(-50%) translateY(0);}
+  .term-tip::after{left:50%;margin-left:-6px;}}
